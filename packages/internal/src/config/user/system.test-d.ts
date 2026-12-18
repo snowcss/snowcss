@@ -78,4 +78,69 @@ describe('defineSystem', () => {
       invalid: value('color'),
     }))
   })
+
+  it('preserves numeric token values and paths', () => {
+    const numeric = defineSystem(
+      { size: { 4: 16 }, weight: 600, leading: 1.5 },
+      ({ token, value }) => ({
+        spacing: value('size.4'),
+        bold: token('weight'),
+        lineHeight: value('leading'),
+      }),
+    )
+
+    expectTypeOf(numeric().size[4]).toEqualTypeOf<16>()
+    expectTypeOf(numeric().weight).toEqualTypeOf<600>()
+    expectTypeOf(numeric().leading).toEqualTypeOf<1.5>()
+    expectTypeOf(numeric().spacing).toEqualTypeOf<"--value('size.4')">()
+    expectTypeOf(numeric().bold).toEqualTypeOf<"--token('weight')">()
+    expectTypeOf(numeric().lineHeight).toEqualTypeOf<"--value('leading')">()
+  })
+
+  it('rejects array token values', () => {
+    defineSystem({
+      // @ts-expect-error arrays are not valid token values.
+      shadows: ['0 0 0 1px #000', '0 0 0 2px #000'],
+    })
+  })
+
+  it('supports up to nine stages', () => {
+    const extended = defineSystem(
+      { color: { primary: '#f00' } },
+      ({ token }) => ({ one: token('color.primary') }),
+      ({ token }) => ({ two: token('one') }),
+      ({ token }) => ({ three: token('two') }),
+      ({ token }) => ({ four: token('three') }),
+      ({ token }) => ({ five: token('four') }),
+      ({ token }) => ({ six: token('five') }),
+      ({ token }) => ({ seven: token('six') }),
+      ({ token }) => ({ eight: token('seven') }),
+      ({ token, value }) => ({
+        nine: value('eight'),
+        base: token('color.primary'),
+      }),
+    )
+
+    expectTypeOf(extended().one).toEqualTypeOf<"--token('color.primary')">()
+    expectTypeOf(extended().nine).toEqualTypeOf<"--value('eight')">()
+    expectTypeOf(extended().base).toEqualTypeOf<"--token('color.primary')">()
+  })
+
+  it('rejects unknown paths in the ninth stage', () => {
+    defineSystem(
+      { color: { primary: '#f00' } },
+      ({ token }) => ({ one: token('color.primary') }),
+      ({ token }) => ({ two: token('one') }),
+      ({ token }) => ({ three: token('two') }),
+      ({ token }) => ({ four: token('three') }),
+      ({ token }) => ({ five: token('four') }),
+      ({ token }) => ({ six: token('five') }),
+      ({ token }) => ({ seven: token('six') }),
+      ({ token }) => ({ eight: token('seven') }),
+      ({ token }) => ({
+        // @ts-expect-error the referenced token does not exist.
+        nine: token('missing'),
+      }),
+    )
+  })
 })

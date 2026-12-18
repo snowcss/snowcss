@@ -141,7 +141,15 @@ export const system = defineSystem(
   ({ token, value }) => ({
     outline: {
       ring: `2px solid ${token('color.blue.400')}`,
-      double: `2px solid ${token('color.blue.400')}, 1px dashed ${value('color.green.400')}`,
+      double: `
+        2px solid ${token('color.blue.400')},
+        1px dashed ${value('color.green.400')}
+      `,
+      triple: `
+        4px solid ${token('color.blue.200')},
+        2px solid ${token('color.blue.400')},
+        1px dashed ${value('color.green.400')}
+      `,
       fancy: `1px dashed ${token('accents.primary')}`,
     },
   }),
