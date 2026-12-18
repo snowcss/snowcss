@@ -1,12 +1,9 @@
 import { describe, expectTypeOf, it } from 'vitest'
 
 import type {
-  EscapeCssVarName,
-  ExtractPaths,
   ExtractTerminalPaths,
   Flatten,
   GetByPath,
-  JoinCssVarPath,
   MaybePromise,
   SplitPath,
   Widen,
@@ -58,26 +55,6 @@ describe('Widen', () => {
       c: boolean
     }>()
     expectTypeOf<Widen<{ a: { b: 'x' } }>>().toEqualTypeOf<{ a: { b: string } }>()
-  })
-})
-
-describe('ExtractPaths', () => {
-  it('includes both intermediate and leaf paths', () => {
-    expectTypeOf<ExtractPaths<{ colors: { primary: string } }>>().toEqualTypeOf<
-      'colors' | 'colors.primary'
-    >()
-  })
-
-  it('returns leaf keys for non-object values', () => {
-    expectTypeOf<ExtractPaths<{ a: string; b: number }>>().toEqualTypeOf<'a' | 'b'>()
-  })
-
-  it('handles deep nesting', () => {
-    expectTypeOf<ExtractPaths<{ a: { b: { c: string } } }>>().toEqualTypeOf<'a' | 'a.b' | 'a.b.c'>()
-  })
-
-  it('stringifies numeric keys', () => {
-    expectTypeOf<ExtractPaths<{ size: { 0: string } }>>().toEqualTypeOf<'size' | 'size.0'>()
   })
 })
 
@@ -166,35 +143,5 @@ describe('SplitPath', () => {
 
   it('handles multiple consecutive numeric pairs', () => {
     expectTypeOf<SplitPath<'a.1.2.3.4'>>().toEqualTypeOf<['a', '1.2', '3.4']>()
-  })
-})
-
-describe('EscapeCssVarName', () => {
-  it('escapes dots', () => {
-    expectTypeOf<EscapeCssVarName<'colors.primary'>>().toEqualTypeOf<'colors\\.primary'>()
-    expectTypeOf<EscapeCssVarName<'a.b.c'>>().toEqualTypeOf<'a\\.b\\.c'>()
-  })
-
-  it('leaves dotless strings unchanged', () => {
-    expectTypeOf<EscapeCssVarName<'colors-primary'>>().toEqualTypeOf<'colors-primary'>()
-    expectTypeOf<EscapeCssVarName<''>>().toEqualTypeOf<''>()
-  })
-})
-
-describe('JoinCssVarPath', () => {
-  it('joins segments with dashes', () => {
-    expectTypeOf<JoinCssVarPath<['colors', 'primary']>>().toEqualTypeOf<'colors-primary'>()
-    expectTypeOf<
-      JoinCssVarPath<['colors', 'primary', '500']>
-    >().toEqualTypeOf<'colors-primary-500'>()
-  })
-
-  it('escapes dots within segments', () => {
-    expectTypeOf<JoinCssVarPath<['size', '0.5']>>().toEqualTypeOf<'size-0\\.5'>()
-  })
-
-  it('handles single and empty inputs', () => {
-    expectTypeOf<JoinCssVarPath<['colors']>>().toEqualTypeOf<'colors'>()
-    expectTypeOf<JoinCssVarPath<[]>>().toEqualTypeOf<''>()
   })
 })

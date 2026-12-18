@@ -28,9 +28,9 @@ export class Path {
   }
 }
 
-/** Checks if a character is a digit (0-9). */
-function isDigit(char: string | undefined): boolean {
-  return char !== undefined && char >= '0' && char <= '9'
+/** Checks if a path segment is numeric. */
+function isNumericSegment(segment: string | undefined): boolean {
+  return segment !== undefined && segment.length > 0 && Number.isFinite(Number(segment))
 }
 
 /** Parses a dot-separated path, preserving decimal numbers like '0.5'. */
@@ -46,7 +46,7 @@ function parseDotPath(input: string): Array<string> {
   for (let index = 0, size = parts.length; index < size; index++) {
     let segment = parts[index]
 
-    while (index + 1 < size && isDigit(segment) && isDigit(parts[index + 1])) {
+    while (index + 1 < size && isNumericSegment(segment) && isNumericSegment(parts[index + 1])) {
       segment += '.' + parts[++index]
     }
 

@@ -1,7 +1,9 @@
 ## Summary
 
 <!--
-  What does this PR do and why? Please group changes by package if possible. Example:
+  What does this PR do and why? Give overall short summary and then group changes by package if possible. Example:
+
+  <short summary>
 
   ### `snowcss`
   <description>

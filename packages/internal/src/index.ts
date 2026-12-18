@@ -2,11 +2,18 @@
 export type { SnowAtRuleBlock, SnowAtRulePrelude } from './at-rule'
 export { SnowAtRule } from './at-rule'
 // Config.
-export type { InjectType, LoadConfigOptions, Tokens, UserConfig, UserTokens } from './config'
+export type {
+  InjectType,
+  LoadConfigOptions,
+  System,
+  SystemContext,
+  UserConfig,
+  UserTokens,
+} from './config'
 export {
   Config,
   defineConfig,
-  defineTokens,
+  defineSystem,
   findNearestConfig,
   loadConfig,
   staticConfigMeta,

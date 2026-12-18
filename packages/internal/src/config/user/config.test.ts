@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
 import { defineConfig } from './config'
-import { defineTokens } from './tokens'
 
 describe('defineConfig', () => {
   it('accepts plain config object', async () => {
     const config = await defineConfig({
       tokens: { color: '#fff' },
     })
+
     expect(config.tokens.color).toBe('#fff')
   })
 
@@ -15,6 +15,7 @@ describe('defineConfig', () => {
     const config = await defineConfig(() => ({
       tokens: { color: '#fff' },
     }))
+
     expect(config.tokens.color).toBe('#fff')
   })
 
@@ -22,15 +23,17 @@ describe('defineConfig', () => {
     const config = await defineConfig(async () => ({
       tokens: { color: '#fff' },
     }))
+
     expect(config.tokens.color).toBe('#fff')
   })
 
   it('merges multiple of token objects', async () => {
-    const colors1 = defineTokens({ colors: { primary: '#f00' } })
-    const colors2 = defineTokens({ colors: { secondary: '#0f0' } })
+    const colors1 = { colors: { primary: '#f00' } }
+    const colors2 = { colors: { secondary: '#0f0' } }
     const config = await defineConfig({
-      tokens: [colors1(), colors2()],
+      tokens: [colors1, colors2],
     })
+
     expect(config.tokens.colors.primary).toBe('#f00')
     expect(config.tokens.colors.secondary).toBe('#0f0')
   })
@@ -39,6 +42,7 @@ describe('defineConfig', () => {
     const config = await defineConfig({
       tokens: { color: '#fff' },
     })
+
     expect(config.inject).toBe('asset')
   })
 
@@ -46,6 +50,7 @@ describe('defineConfig', () => {
     const config = await defineConfig({
       tokens: { color: '#fff' },
     })
+
     expect(config.rootFontSize).toBe(16)
   })
 
@@ -54,6 +59,7 @@ describe('defineConfig', () => {
       inject: 'inline',
       tokens: { color: '#fff' },
     })
+
     expect(config.inject).toBe('inline')
   })
 
@@ -62,6 +68,7 @@ describe('defineConfig', () => {
       rootFontSize: 14,
       tokens: { color: '#fff' },
     })
+
     expect(config.rootFontSize).toBe(14)
   })
 
@@ -70,6 +77,7 @@ describe('defineConfig', () => {
       prefix: 'myapp',
       tokens: { color: '#fff' },
     })
+
     expect(config.prefix).toBe('myapp')
   })
 
@@ -80,9 +88,11 @@ describe('defineConfig', () => {
         size: { base: '16px' },
       },
     })
+
     // TypeScript should infer these as string without type assertions.
     const primary: string = config.tokens.colors.primary
     const base: string = config.tokens.size.base
+
     expect(primary).toBe('#f00')
     expect(base).toBe('16px')
   })

@@ -24,23 +24,6 @@ export type Widen<T> = T extends string
               : { [K in keyof T]: Widen<T[K]> }
 
 /**
- * Extracts all (not only leaf) token paths from a given object type as a union of string literals.
- *
- * @example
- * type Config = { colors: { primary: string } }
- * ExtractPaths<Config> //> "colors" | "colors.primary"
- */
-export type ExtractPaths<T> = T extends object
-  ? {
-      [K in keyof T]-?: K extends string | number
-        ? T[K] extends object
-          ? `${K}` | `${K}.${ExtractPaths<T[K]>}`
-          : `${K}`
-        : never
-    }[keyof T]
-  : never
-
-/**
  * Extracts only leaf (terminal) token paths from a given object type as a union of string literals.
  *
  * @example
@@ -110,29 +93,3 @@ export type SplitPath<
     : P extends ''
       ? Acc
       : [...Acc, P]
-
-/**
- * Escapes a dot-separated path segment.
- *
- * @example
- * EscapeCssVarName<"colors.primary"> //> "colors\\.primary"
- */
-export type EscapeCssVarName<S extends string> = S extends `${infer Head}.${infer Tail}`
-  ? `${Head}\\.${EscapeCssVarName<Tail>}`
-  : S
-
-/**
- * Serializes a dot-separated path into a CSS variable name, preserving numeric segments.
- *
- * @example
- * JoinCssVarPath<["colors", "primary"]>        //> "colors-primary"
- * JoinCssVarPath<["colors", "primary", "500"]> //> "colors-primary-500"
- */
-export type JoinCssVarPath<S extends Array<string>> = S extends [
-  infer Head extends string,
-  ...infer Tail extends Array<string>,
-]
-  ? Tail extends []
-    ? EscapeCssVarName<Head>
-    : `${EscapeCssVarName<Head>}-${JoinCssVarPath<Tail>}`
-  : ''

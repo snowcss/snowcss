@@ -1,7 +1,7 @@
 import type { Flatten, MaybePromise } from '#utils'
 import { merge } from '#utils'
 
-import type { UserTokens } from './tokens'
+import type { System, UserTokens } from './system'
 
 /** Specifies how to inject the generated CSS variables. */
 export type InjectType = 'at-rule' | 'asset' | 'inline'
@@ -40,13 +40,14 @@ export interface InputConfig<T extends UserTokens = UserTokens> {
   /**
    * The design tokens. Can be either:
    *
+   * - A system created with `defineSystem`.
    * - A single, arbitrarily nested object. Useful when you just want to define tokens ad-hoc.
    * - An array of arbitrarily nested objects. Useful when you extend or want to remap different
    *   sets of tokens.
    *
    * @required
    */
-  tokens: T | Array<T>
+  tokens: T | System<T> | Array<T>
 }
 
 export interface UserConfig<T extends UserTokens = UserTokens> {
@@ -61,9 +62,11 @@ export async function defineConfig<const T extends UserTokens>(
 ): Promise<UserConfig<Flatten<T>>> {
   const inputConfig = await (typeof config === 'function' ? config() : config)
 
-  const tokens = Array.isArray(inputConfig.tokens)
-    ? (merge(...inputConfig.tokens) as T)
-    : inputConfig.tokens
+  const sets = (Array.isArray(inputConfig.tokens) ? inputConfig.tokens : [inputConfig.tokens]).map(
+    (it) => (typeof it === 'function' ? it() : it),
+  )
+
+  const tokens = sets.length > 1 ? (merge(...sets) as T) : sets[0]
 
   return {
     prefix: inputConfig.prefix,
