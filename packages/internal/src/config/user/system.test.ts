@@ -41,4 +41,18 @@ describe('defineSystem', () => {
     expect(system().accent).toBe("--token('color.primary')")
     expect(system().spacing).toBe("--value('size.4') 2rem")
   })
+
+  it('defines numeric token values', () => {
+    const system = defineSystem({ size: 4, leading: 1.5 }, ({ token, value }) => ({
+      spacing: token('size'),
+      lineHeight: value('leading'),
+    }))
+
+    expect(system()).toEqual({
+      size: 4,
+      leading: 1.5,
+      spacing: "--token('size')",
+      lineHeight: "--value('leading')",
+    })
+  })
 })

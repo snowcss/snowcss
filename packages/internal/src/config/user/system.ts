@@ -3,7 +3,7 @@ import type { ExtractTerminalPaths } from '#utils'
 import { merge } from '#utils'
 
 export interface UserTokens {
-  [scope: string | number]: string | UserTokens
+  [scope: string | number]: string | number | UserTokens
 }
 
 type MergeSystems<A, B> = {

@@ -46,9 +46,9 @@ export class Config<C extends UserConfig = UserConfig> {
       for (const [key, value] of Object.entries(userTokens)) {
         const nextHead = [...head, key]
 
-        if (typeof value === 'string') {
+        if (typeof value === 'string' || typeof value === 'number') {
           const name = userConfig.prefix ? [userConfig.prefix, ...nextHead] : nextHead
-          const token = Token.from(name, value)
+          const token = Token.from(name, String(value))
 
           index.set(nextHead.join('.'), token)
         } else {

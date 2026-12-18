@@ -34,6 +34,58 @@ describe('Config', () => {
       expect(config.tokens).toHaveLength(3)
     })
 
+    it('converts numeric token values to strings', async () => {
+      const userConfig = await defineConfig({
+        prefix: 'app',
+        tokens: {
+          size: { 4: 16, 0.5: 0.125 },
+          weight: 600,
+          leading: 1.5,
+          zero: 0,
+          negative: -4,
+          ring: `2px solid --token('weight')`,
+          spacing: `--value('size.4')`,
+        },
+      })
+      const config = Config.create(userConfig, '/test/path')
+
+      expect(config.getByPath(Path.fromDotPath('size.4'))?.raw).toBe('16')
+      expect(config.getByPath(Path.fromDotPath('size.0.5'))?.raw).toBe('0.125')
+      expect(config.getByPath(Path.fromDotPath('weight'))?.raw).toBe('600')
+      expect(config.getByPath(Path.fromDotPath('leading'))?.raw).toBe('1.5')
+      expect(config.getByPath(Path.fromDotPath('zero'))?.raw).toBe('0')
+      expect(config.getByPath(Path.fromDotPath('negative'))?.raw).toBe('-4')
+      expect(config.getByPath(Path.fromDotPath('ring'))?.raw).toBe('2px solid var(--app-weight)')
+      expect(config.getByPath(Path.fromDotPath('spacing'))?.raw).toBe('16')
+    })
+
+    it('resolves references inside multiline token values', async () => {
+      const system = defineSystem(
+        {
+          color: {
+            blue: { 400: '#60a5fa' },
+            green: { 400: '#4ade80' },
+          },
+        },
+        ({ token, value }) => ({
+          outline: {
+            double: `
+        2px solid ${token('color.blue.400')},
+        1px dashed ${value('color.green.400')}
+      `,
+          },
+        }),
+      )
+      const userConfig = await defineConfig({ tokens: system })
+      const config = Config.create(userConfig, '/test/path')
+      const token = config.getByPath(Path.fromDotPath('outline.double'))
+
+      expect(token?.raw).toBe(`
+        2px solid var(--color-blue-400),
+        1px dashed #4ade80
+      `)
+    })
+
     it('applies prefix to token paths when configured', async () => {
       const userConfig = await defineConfig({
         prefix: 'app',

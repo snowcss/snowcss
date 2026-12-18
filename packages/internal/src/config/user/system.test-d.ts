@@ -78,4 +78,29 @@ describe('defineSystem', () => {
       invalid: value('color'),
     }))
   })
+
+  it('preserves numeric token values and paths', () => {
+    const numeric = defineSystem(
+      { size: { 4: 16 }, weight: 600, leading: 1.5 },
+      ({ token, value }) => ({
+        spacing: value('size.4'),
+        bold: token('weight'),
+        lineHeight: value('leading'),
+      }),
+    )
+
+    expectTypeOf(numeric().size[4]).toEqualTypeOf<16>()
+    expectTypeOf(numeric().weight).toEqualTypeOf<600>()
+    expectTypeOf(numeric().leading).toEqualTypeOf<1.5>()
+    expectTypeOf(numeric().spacing).toEqualTypeOf<"--value('size.4')">()
+    expectTypeOf(numeric().bold).toEqualTypeOf<"--token('weight')">()
+    expectTypeOf(numeric().lineHeight).toEqualTypeOf<"--value('leading')">()
+  })
+
+  it('rejects array token values', () => {
+    defineSystem({
+      // @ts-expect-error arrays are not valid token values.
+      shadows: ['0 0 0 1px #000', '0 0 0 2px #000'],
+    })
+  })
 })
