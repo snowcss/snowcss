@@ -1,5 +1,17 @@
 # @snowcss/internal
 
+## 0.2.0
+
+### Minor Changes
+
+- [#29](https://github.com/snowcss/snowcss/pull/29) [`add7281`](https://github.com/snowcss/snowcss/commit/add72818fdca7ba7c91c4a0dd08261cc80189c92) Thanks [@norskeld](https://github.com/norskeld)! - Support up to nine stages in `defineSystem`
+
+- [#29](https://github.com/snowcss/snowcss/pull/29) [`add7281`](https://github.com/snowcss/snowcss/commit/add72818fdca7ba7c91c4a0dd08261cc80189c92) Thanks [@norskeld](https://github.com/norskeld)! - Allow numeric values for token definitions
+
+- [#27](https://github.com/snowcss/snowcss/pull/27) [`92efe38`](https://github.com/snowcss/snowcss/commit/92efe381a31e3cd840922dedd012552a543fb889) Thanks [@norskeld](https://github.com/norskeld)! - Replace `defineTokens` with staged `defineSystem`. Token definitions can now be built in "stages" using `token` and `value` context helpers that produce type-checked path references to tokens from earlier stages
+
+  Deferred `--token()` and `--value()` references are resolved during config creation, including modifiers, chained value references, prefixes, and validation for unknown or circular references.
+
 ## 0.1.3
 
 ### Patch Changes
