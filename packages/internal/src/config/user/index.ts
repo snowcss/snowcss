@@ -1,2 +1,2 @@
 export { type InjectType, type InputConfig, type UserConfig, defineConfig } from './config'
-export { type Tokens, type UserTokens, defineTokens } from './tokens'
+export { type System, type SystemContext, type UserTokens, defineSystem } from './system'

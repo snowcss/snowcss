@@ -51,24 +51,20 @@ export function extract(input: string): WithDiagnostics<Array<SnowFunction>> {
   return [functions, diagnostics]
 }
 
-/** Extracts Snow functions from a Raw node by re-parsing its value. */
-function extractFromRaw(raw: Raw, diagnostics: Diagnostics): Array<SnowFunction> {
+/** Extracts Snow CSS functions from a bare CSS value string. */
+export function extractFromValue(
+  input: string,
+  baseOffset = 0,
+): WithDiagnostics<Array<SnowFunction>> {
   const functions: Array<SnowFunction> = []
+  const diagnostics = new Diagnostics()
 
-  if (!raw.loc) {
-    return functions
-  }
-
-  // Re-parse the raw value as a CSS value to discover function nodes.
-  const valueAst = parseCssTree(raw.value, {
+  const ast = parseCssTree(input, {
     context: 'value',
     positions: true,
   })
 
-  // The offset where the raw value starts in the original input.
-  const baseOffset = raw.loc.start.offset
-
-  walkCssTree(valueAst, (node: CssNode) => {
+  walkCssTree(ast, (node: CssNode) => {
     if (node.type === 'Function' && FUNCTION_NAMES.includes(node.name)) {
       const parsed = parseWithOffset(node as FunctionNode, baseOffset, diagnostics)
 
@@ -77,6 +73,18 @@ function extractFromRaw(raw: Raw, diagnostics: Diagnostics): Array<SnowFunction>
       }
     }
   })
+
+  return [functions, diagnostics]
+}
+
+/** Extracts Snow functions from a Raw node by re-parsing its value. */
+function extractFromRaw(raw: Raw, diagnostics: Diagnostics): Array<SnowFunction> {
+  if (!raw.loc) {
+    return []
+  }
+
+  const [functions, valueDiagnostics] = extractFromValue(raw.value, raw.loc.start.offset)
+  diagnostics.merge(valueDiagnostics)
 
   return functions
 }

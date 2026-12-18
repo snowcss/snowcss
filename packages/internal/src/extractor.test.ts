@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { SnowAtRule } from './at-rule'
-import { extract, extractAtRule } from './extractor'
+import { extract, extractAtRule, extractFromValue } from './extractor'
 import { TokenFunction, ValueFunction } from './functions'
 
 describe('extract', () => {
@@ -350,5 +350,23 @@ describe('extractAtRule', () => {
     const css = '@snowcss;'
     const [atRules] = extractAtRule(css)
     expect(atRules[0].block).toBeNull()
+  })
+})
+
+describe('extractFromValue', () => {
+  it('extracts token references with locations relative to the value', () => {
+    const input = '2px solid --token("colors.primary"), 1px dashed --token("colors.secondary")'
+    const [functions, diagnostics] = extractFromValue(input)
+
+    expect(functions).toHaveLength(2)
+    expect(functions[0].path.toDotPath()).toBe('colors.primary')
+    expect(functions[1].path.toDotPath()).toBe('colors.secondary')
+    expect(input.slice(functions[0].location.start, functions[0].location.end)).toBe(
+      '--token("colors.primary")',
+    )
+    expect(input.slice(functions[1].location.start, functions[1].location.end)).toBe(
+      '--token("colors.secondary")',
+    )
+    expect(diagnostics.hasErrors).toBe(false)
   })
 })

@@ -1,2 +1,2 @@
-export type { Tokens, UserConfig, UserTokens } from '@snowcss/internal'
-export { defineConfig, defineTokens } from '@snowcss/internal'
+export type { System, SystemContext, UserConfig, UserTokens } from '@snowcss/internal'
+export { defineConfig, defineSystem } from '@snowcss/internal'

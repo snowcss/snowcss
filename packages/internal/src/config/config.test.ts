@@ -4,7 +4,7 @@ import { Path } from '#path'
 import { Token } from '#token'
 
 import { Config } from './config'
-import { defineConfig } from './user'
+import { defineConfig, defineSystem } from './user'
 
 describe('Config', () => {
   describe('create', () => {
@@ -44,6 +44,145 @@ describe('Config', () => {
       const config = Config.create(userConfig, '/test/path')
       const token = config.getByPath(Path.fromDotPath('colors.primary'))
       expect(token?.path.segments).toEqual(['app', 'colors', 'primary'])
+    })
+
+    it('resolves deferred references using prefixed target paths', async () => {
+      const system = defineSystem(
+        {
+          blue: { 400: '#60a5fa' },
+          green: { 400: '#4ade80' },
+        },
+        ({ token }) => ({
+          double: `2px solid ${token('blue.400')}, 1px dashed ${token('green.400')}`,
+        }),
+      )
+      const userConfig = await defineConfig({
+        prefix: 'app',
+        tokens: system,
+      })
+      const config = Config.create(userConfig, '/test/path')
+      const token = config.getByPath(Path.fromDotPath('double'))
+
+      expect(token?.raw).toBe('2px solid var(--app-blue-400), 1px dashed var(--app-green-400)')
+    })
+
+    it('resolves deferred references without a prefix', async () => {
+      const system = defineSystem({ blue: { 400: '#60a5fa' } }, ({ token }) => ({
+        ring: `2px solid ${token('blue.400')}`,
+      }))
+      const userConfig = await defineConfig({ tokens: system })
+      const config = Config.create(userConfig, '/test/path')
+      const token = config.getByPath(Path.fromDotPath('ring'))
+
+      expect(token?.raw).toBe('2px solid var(--blue-400)')
+    })
+
+    it('resolves references against paths in the final token tree', async () => {
+      const system = defineSystem({ color: { blue: { 400: '#60a5fa' } } }, ({ token }) => ({
+        outline: { ring: `2px solid ${token('color.blue.400')}` },
+      }))
+      const userConfig = await defineConfig({
+        prefix: 'app',
+        tokens: system,
+      })
+      const config = Config.create(userConfig, '/test/path')
+      const token = config.getByPath(Path.fromDotPath('outline.ring'))
+
+      expect(token?.raw).toBe('2px solid var(--app-color-blue-400)')
+    })
+
+    it('resolves deferred references with decimal paths', async () => {
+      const system = defineSystem({ size: { '0.5': '0.125rem' } }, ({ token }) => ({
+        small: token('size.0.5'),
+      }))
+      const userConfig = await defineConfig({ prefix: 'app', tokens: system })
+      const config = Config.create(userConfig, '/test/path')
+      const token = config.getByPath(Path.fromDotPath('small'))
+
+      expect(token?.raw).toBe('var(--app-size-0\\.5)')
+    })
+
+    it('resolves staged token and value references', async () => {
+      const system = defineSystem(
+        {
+          color: {
+            blue: { 500: '#3b82f6' },
+            green: { 100: '#dcfce7' },
+          },
+          size: { 4: '1rem', 6: '1.5rem' },
+        },
+        ({ token, value }) => ({
+          accents: {
+            primary: token('color.blue.500'),
+            secondary: token('color.green.100'),
+          },
+          spacing: {
+            normal: `${value('size.4')} ${value('size.6')}`,
+          },
+        }),
+        ({ token }) => ({
+          outline: {
+            fancy: token('accents.primary'),
+          },
+        }),
+      )
+      const userConfig = await defineConfig({ prefix: 'app', tokens: system })
+      const config = Config.create(userConfig, '/test/path')
+
+      expect(config.getByPath(Path.fromDotPath('accents.primary'))?.raw).toBe(
+        'var(--app-color-blue-500)',
+      )
+      expect(config.getByPath(Path.fromDotPath('spacing.normal'))?.raw).toBe('1rem 1.5rem')
+      expect(config.getByPath(Path.fromDotPath('outline.fancy'))?.raw).toBe(
+        'var(--app-accents-primary)',
+      )
+    })
+
+    it('inlines value reference chains', async () => {
+      const userConfig = await defineConfig({
+        tokens: {
+          color: { primary: '#ff0000' },
+          first: '--value("color.primary")',
+          second: '--value("first")',
+        },
+      })
+      const config = Config.create(userConfig, '/test/path')
+
+      expect(config.getByPath(Path.fromDotPath('second'))?.raw).toBe('#ff0000')
+    })
+
+    it('applies modifiers when resolving value references', async () => {
+      const userConfig = await defineConfig({
+        rootFontSize: 16,
+        tokens: {
+          size: { base: '1rem' },
+          converted: '--value("size.base" to px)',
+        },
+      })
+      const config = Config.create(userConfig, '/test/path')
+
+      expect(config.getByPath(Path.fromDotPath('converted'))?.raw).toBe('16px')
+    })
+
+    it('throws for circular value references', async () => {
+      const userConfig = await defineConfig({
+        tokens: {
+          first: '--value("second")',
+          second: '--value("first")',
+        },
+      })
+
+      expect(() => Config.create(userConfig, '/test/path')).toThrow(/circular token reference/)
+    })
+
+    it('throws for references to unknown tokens', async () => {
+      const userConfig = await defineConfig({
+        tokens: { ring: '2px solid --token("colors.primary")' },
+      })
+
+      expect(() => Config.create(userConfig, '/test/path')).toThrow(
+        "token 'colors.primary' not found (referenced from 'ring')",
+      )
     })
   })
 

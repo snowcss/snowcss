@@ -2,11 +2,18 @@
 export type { SnowAtRuleBlock, SnowAtRulePrelude } from './at-rule'
 export { SnowAtRule } from './at-rule'
 // Config.
-export type { InjectType, LoadConfigOptions, Tokens, UserConfig, UserTokens } from './config'
+export type {
+  InjectType,
+  LoadConfigOptions,
+  System,
+  SystemContext,
+  UserConfig,
+  UserTokens,
+} from './config'
 export {
   Config,
   defineConfig,
-  defineTokens,
+  defineSystem,
   findNearestConfig,
   loadConfig,
   staticConfigMeta,
@@ -29,6 +36,7 @@ export { ResolvedToken, resolve, resolveAll } from './resolver'
 // Token.
 export { Token } from './token'
 // Utils.
+export type { Flatten, GetByPath, SplitPath, Widen } from './utils'
 export { escapeCssVarName, log, merge, timed, unescapeCssVarName } from './utils'
 // Values and modifiers.
 export type { ModifierKind, RgbaColor, TokenValue, ValueModifier } from './values'

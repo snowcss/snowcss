@@ -19,6 +19,16 @@ describe('Path', () => {
       expect(path.segments).toEqual(['size', '100.50', 'foo'])
     })
 
+    it('preserves negative decimal segments', () => {
+      const path = Path.fromDotPath('spacing.-1.5')
+      expect(path.segments).toEqual(['spacing', '-1.5'])
+    })
+
+    it('does not merge alphanumeric and numeric segments', () => {
+      const path = Path.fromDotPath('scale.2xl.500')
+      expect(path.segments).toEqual(['scale', '2xl', '500'])
+    })
+
     it('trims whitespace from segments', () => {
       const path = Path.fromDotPath(' foo . bar . baz ')
       expect(path.segments).toEqual(['foo', 'bar', 'baz'])
