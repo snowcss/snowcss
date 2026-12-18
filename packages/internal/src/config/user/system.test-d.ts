@@ -103,4 +103,44 @@ describe('defineSystem', () => {
       shadows: ['0 0 0 1px #000', '0 0 0 2px #000'],
     })
   })
+
+  it('supports up to nine stages', () => {
+    const extended = defineSystem(
+      { color: { primary: '#f00' } },
+      ({ token }) => ({ one: token('color.primary') }),
+      ({ token }) => ({ two: token('one') }),
+      ({ token }) => ({ three: token('two') }),
+      ({ token }) => ({ four: token('three') }),
+      ({ token }) => ({ five: token('four') }),
+      ({ token }) => ({ six: token('five') }),
+      ({ token }) => ({ seven: token('six') }),
+      ({ token }) => ({ eight: token('seven') }),
+      ({ token, value }) => ({
+        nine: value('eight'),
+        base: token('color.primary'),
+      }),
+    )
+
+    expectTypeOf(extended().one).toEqualTypeOf<"--token('color.primary')">()
+    expectTypeOf(extended().nine).toEqualTypeOf<"--value('eight')">()
+    expectTypeOf(extended().base).toEqualTypeOf<"--token('color.primary')">()
+  })
+
+  it('rejects unknown paths in the ninth stage', () => {
+    defineSystem(
+      { color: { primary: '#f00' } },
+      ({ token }) => ({ one: token('color.primary') }),
+      ({ token }) => ({ two: token('one') }),
+      ({ token }) => ({ three: token('two') }),
+      ({ token }) => ({ four: token('three') }),
+      ({ token }) => ({ five: token('four') }),
+      ({ token }) => ({ six: token('five') }),
+      ({ token }) => ({ seven: token('six') }),
+      ({ token }) => ({ eight: token('seven') }),
+      ({ token }) => ({
+        // @ts-expect-error the referenced token does not exist.
+        nine: token('missing'),
+      }),
+    )
+  })
 })
