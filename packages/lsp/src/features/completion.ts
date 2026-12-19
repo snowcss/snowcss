@@ -7,7 +7,7 @@ import type { TextDocument } from 'vscode-languageserver-textdocument'
 
 import type { CssRegion } from '#parsing'
 import { getCssRegions, getCursorContext, insideAnyCssRegion } from '#parsing'
-import { formatTokenDocumentation, getTokenKind, isColorToken } from '#utils'
+import { formatTokenDocumentation, getTokenKind } from '#utils'
 
 // Empty completion result. Marked incomplete so VS Code re-queries on each keystroke, ensuring
 // context transitions (e.g. `-` to `--`) aren't missed.
@@ -146,7 +146,7 @@ function getTokenPathCompletions(
       detail: token.path.toCssVar(),
       filterText: dotPath,
       sortText: naturalSortKey(token.path.segments),
-      documentation: isColorToken(token) ? token.raw : formatTokenDocumentation(token, config),
+      documentation: formatTokenDocumentation(token, config),
       insertTextFormat: InsertTextFormat.Snippet,
       textEdit: {
         range,
