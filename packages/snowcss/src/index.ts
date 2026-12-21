@@ -1,4 +1,8 @@
 export type {
+  GridAreas,
+  GridAreasInput,
+  GridCell,
+  GridLayout,
   Palette,
   PaletteGamut,
   PaletteModel,
@@ -8,4 +12,4 @@ export type {
   UserConfig,
   UserTokens,
 } from '@snowcss/internal'
-export { createPalette, createScale, defineConfig, defineSystem } from '@snowcss/internal'
+export { createGridAreas, createPalette, defineConfig, defineSystem } from '@snowcss/internal'

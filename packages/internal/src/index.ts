@@ -3,6 +3,10 @@ export type { SnowAtRuleBlock, SnowAtRulePrelude } from './at-rule'
 export { SnowAtRule } from './at-rule'
 // Config.
 export type {
+  GridAreas,
+  GridAreasInput,
+  GridCell,
+  GridLayout,
   InjectType,
   LoadConfigOptions,
   Palette,
@@ -16,6 +20,7 @@ export type {
 } from './config'
 export {
   Config,
+  createGridAreas,
   createPalette,
   defineConfig,
   defineSystem,

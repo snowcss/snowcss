@@ -1,5 +1,12 @@
 export { type InjectType, type InputConfig, type UserConfig, defineConfig } from './config'
 export {
+  type GridAreas,
+  type GridAreasInput,
+  type GridCell,
+  type GridLayout,
+  createGridAreas,
+} from './grid-areas'
+export {
   type Palette,
   type PaletteGamut,
   type PaletteModel,
