@@ -5,6 +5,10 @@ export { SnowAtRule } from './at-rule'
 export type {
   InjectType,
   LoadConfigOptions,
+  Palette,
+  PaletteGamut,
+  PaletteModel,
+  PaletteOptions,
   System,
   SystemContext,
   UserConfig,
@@ -12,6 +16,7 @@ export type {
 } from './config'
 export {
   Config,
+  createPalette,
   defineConfig,
   defineSystem,
   findNearestConfig,
