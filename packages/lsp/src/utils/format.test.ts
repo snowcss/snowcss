@@ -65,6 +65,15 @@ describe('formatTokenDocumentation', () => {
     expect(result.value).toContain('--token: -1rem /* -16px */;')
   })
 
+  it('formats oklch color without modifier', () => {
+    const config = createMockConfig()
+    const token = Token.from(['color', 'amber', '50'], 'oklch(0.950 0.036 70.1)')
+
+    const result = formatTokenDocumentation(token, config)
+
+    expect(result.value).toContain('--color-amber-50: oklch(0.950 0.036 70.1);')
+  })
+
   it('formats px with negate modifier', () => {
     const config = createMockConfig()
     const token = Token.from(['token'], '16px')
