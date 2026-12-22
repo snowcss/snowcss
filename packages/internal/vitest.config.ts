@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config'
 const config: UserConfig = defineConfig({
   resolve: {
     alias: {
-      '@': resolve(__dirname, './src'),
+      '@': resolve(import.meta.dirname, './src'),
     },
   },
   test: {

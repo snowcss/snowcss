@@ -1,6 +1,6 @@
 import { join, resolve } from 'node:path'
 
-import type { RollupOutput } from 'rollup'
+import type { RolldownOutput } from 'rolldown'
 import type { ViteDevServer } from 'vite'
 import { build, createServer } from 'vite'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -19,6 +19,20 @@ const FIXTURES_ASSET_CSS = join(FIXTURES_ASSET_ROOT, 'test.css')
 const FIXTURES_ATRULE_ROOT = resolve(__dirname, '__fixtures__/at-rule')
 const FIXTURES_ATRULE_CSS = join(FIXTURES_ATRULE_ROOT, 'at-rule.css')
 const FIXTURES_ATRULE_TEST_CSS = join(FIXTURES_ATRULE_ROOT, 'test.css')
+
+async function loadCode(server: ViteDevServer, id: string): Promise<string> {
+  const result = await server.pluginContainer.load(id)
+
+  if (typeof result === 'string') {
+    return result
+  }
+
+  if (result && typeof result === 'object' && 'code' in result && typeof result.code === 'string') {
+    return result.code
+  }
+
+  return ''
+}
 
 describe('snowcss plugin', () => {
   let server: ViteDevServer | null = null
@@ -82,7 +96,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       expect(result).toContain('export function value')
       expect(result).toContain('export function token')
@@ -98,7 +112,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       // Virtual module should not import from @snowcss/internal (has Node.js deps).
       expect(result).not.toContain('@snowcss/internal')
@@ -111,7 +125,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       expect(result).toContain('const REGISTRY')
       expect(result).toContain('"primary":"#ff0000"')
@@ -125,7 +139,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       // Check for nested structure (color: { primary: '...', secondary: '...' }).
       expect(result).toMatch(/"color":\s*\{/)
@@ -140,7 +154,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       expect(result).toContain('"primary":"#ff0000"')
       expect(result).not.toContain('"secondary":"#00ff00"')
@@ -154,7 +168,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       expect(result).toContain('"primary":"#ff0000"')
       expect(result).toContain('"secondary":"#00ff00"')
@@ -169,7 +183,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       expect(result).not.toContain('"primary":"#ff0000"')
       expect(result).not.toContain('"secondary":"#00ff00"')
@@ -184,7 +198,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_MODULE_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_MODULE_ID_RESOLVED)
 
       expect(result).toContain('"primary":"#ff0000"')
       expect(result).not.toContain('"secondary":"#00ff00"')
@@ -199,7 +213,7 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
       })
 
-      const result = await server.pluginContainer.load(VIRTUAL_CSS_ID_RESOLVED)
+      const result = await loadCode(server, VIRTUAL_CSS_ID_RESOLVED)
 
       expect(result).toContain('--color-primary')
       expect(result).toContain('--color-secondary')
@@ -267,11 +281,11 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
         build: {
           write: false,
-          rollupOptions: {
+          rolldownOptions: {
             input: FIXTURES_ASSET_CSS,
           },
         },
-      })) as RollupOutput
+      })) as RolldownOutput
 
       const assets = output.output.filter((chunk) => chunk.type === 'asset')
       const snowCssAsset = assets.find(
@@ -292,11 +306,11 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
         build: {
           write: false,
-          rollupOptions: {
+          rolldownOptions: {
             input: FIXTURES_ATRULE_CSS,
           },
         },
-      })) as RollupOutput
+      })) as RolldownOutput
 
       const cssAssets = output.output.filter(
         (chunk) => chunk.type === 'asset' && chunk.fileName.endsWith('.css'),
@@ -322,7 +336,7 @@ describe('snowcss plugin', () => {
           logLevel: 'silent',
           build: {
             write: false,
-            rollupOptions: {
+            rolldownOptions: {
               // Use test.css which has no @snowcss directive.
               input: FIXTURES_ATRULE_TEST_CSS,
             },
@@ -338,11 +352,11 @@ describe('snowcss plugin', () => {
         logLevel: 'silent',
         build: {
           write: false,
-          rollupOptions: {
+          rolldownOptions: {
             input: FIXTURES_ATRULE_CSS,
           },
         },
-      })) as RollupOutput
+      })) as RolldownOutput
 
       const cssAssets = output.output.filter(
         (chunk) => chunk.type === 'asset' && chunk.fileName.endsWith('.css'),

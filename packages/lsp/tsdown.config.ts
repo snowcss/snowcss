@@ -6,8 +6,11 @@ import pkg from './package.json' with { type: 'json' }
 const config: UserConfig = defineConfig({
   entry: ['src/index.ts'],
   format: ['esm'],
-  external: ['jiti'],
-  noExternal: ['@snowcss/internal', '@snowcss/internal/shared'],
+  deps: {
+    neverBundle: ['jiti'],
+    alwaysBundle: ['@snowcss/internal', '@snowcss/internal/shared'],
+    onlyBundle: false,
+  },
   minify: true,
   define: {
     __VERSION__: JSON.stringify(pkg.version),

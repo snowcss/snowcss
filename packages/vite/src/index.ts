@@ -1,5 +1,5 @@
 import type { Diagnostics } from '@snowcss/internal'
-import type { OutputAsset, OutputChunk, PluginContext, TransformPluginContext } from 'rollup'
+import type { OutputAsset, OutputChunk, PluginContext, TransformPluginContext } from 'rolldown'
 import type { HtmlTagDescriptor, Plugin } from 'vite'
 
 import { generateVirtualModule, writeTypesFile } from './codegen'
