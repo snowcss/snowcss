@@ -1,8 +1,7 @@
 import { join, resolve } from 'node:path'
 
 import type { RolldownOutput } from 'rolldown'
-import type { ViteDevServer } from 'vite'
-import { build, createServer } from 'vite'
+import { build, createServer, type ViteDevServer } from 'vite'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import {

@@ -1,4 +1,4 @@
-/* biome-ignore-all lint/correctness/noUnusedFunctionParameters: Intentionally stubbed. */
+/* oxlint-disable eslint/no-unused-vars -- Intentionally stubbed. */
 
 import type { GetByPath, SplitPath } from '@snowcss/internal'
 

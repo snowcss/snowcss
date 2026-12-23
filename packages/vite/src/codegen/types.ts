@@ -86,7 +86,7 @@ function generateTokenPathType(config: Config): string {
   }
 
   return Array.from(paths)
-    .sort()
+    .toSorted()
     .map((path, idx) => {
       const ident = ' '.repeat(idx === 0 ? 0 : 4)
       const value = `${ident}| '${path}'`

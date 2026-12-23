@@ -5,7 +5,7 @@ import { defineConfig } from './config/user'
 import { extract } from './extractor'
 import { SnowFunctionName } from './functions'
 import { Path } from './path'
-import { ResolvedToken, resolve, resolveAll } from './resolver'
+import { resolve, resolveAll, ResolvedToken } from './resolver'
 
 /** Helper to create a test config. */
 async function createConfig(tokens: Record<string, unknown>, prefix?: string) {

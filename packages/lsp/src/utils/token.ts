@@ -1,5 +1,4 @@
-import type { Token } from '@snowcss/internal'
-import { ColorValue, RemValue } from '@snowcss/internal'
+import { ColorValue, RemValue, type Token } from '@snowcss/internal'
 import { CompletionItemKind } from 'vscode-languageserver'
 
 /** Checks if a token represents a color value. */

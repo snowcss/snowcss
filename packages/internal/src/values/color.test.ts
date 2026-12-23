@@ -1,6 +1,5 @@
 import type { CssNode } from 'css-tree'
-import type { Color } from 'culori'
-import { parse } from 'culori'
+import { parse, type Color } from 'culori'
 import { describe, expect, it } from 'vitest'
 
 import { ColorParser, ColorValue } from './color'

@@ -1,11 +1,8 @@
-import type { Atrule } from 'css-tree'
-import { generate } from 'css-tree'
+import { generate, type Atrule } from 'css-tree'
 
-import type { Diagnostics } from '#diagnostics'
 import type { Location } from '#types'
 
-import type { SnowAtRuleBlock, SnowAtRulePrelude } from './at-rule'
-import { SnowAtRule } from './at-rule'
+import { SnowAtRule, type SnowAtRuleBlock, type SnowAtRulePrelude } from './at-rule'
 
 export const SNOW_ATRULE_NAME = 'snowcss'
 
@@ -15,8 +12,6 @@ export class SnowAtRuleParser {
     private node: Atrule,
     /** Location of the at-rule in the source. */
     private location: Location,
-    /** Diagnostics to report errors to. */
-    private diagnostics: Diagnostics,
   ) {}
 
   /** Parses a css-tree Atrule node into a {@link SnowAtRule}. */
@@ -47,10 +42,5 @@ export class SnowAtRuleParser {
     return {
       raw: generate(this.node.block),
     }
-  }
-
-  /** Shorthand for error reporting. */
-  private error(message: string): null {
-    return this.diagnostics.error({ message, context: 'at-rule:parser' }), null
   }
 }

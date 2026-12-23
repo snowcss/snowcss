@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["eslint-plugin-perfectionist"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "ignorePatterns": ["**/dist/**", "**/build/**", "**/*.local.json", "**/runtime.js"],
+  "rules": {
+    "perfectionist/sort-named-imports": [
+      "warn",
+      {
+        "type": "alphabetical",
+        "order": "asc",
+        "ignoreCase": true,
+        "groups": ["value-import", "type-import"]
+      }
+    ],
+    "eslint/no-duplicate-imports": "error",
+    "typescript/array-type": [
+      "error",
+      {
+        "default": "generic"
+      }
+    ],
+    "typescript/no-non-null-assertion": "error",
+    "prefer-template": "off",
+    "no-cond-assign": "off",
+    "no-sequences": "off",
+    "no-shadow": "off"
+  }
+}

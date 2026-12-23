@@ -64,6 +64,6 @@ export abstract class SnowFunctionParser {
 
   /** Shorthand for slightly less verbose short-circuiting with error. */
   protected error(message: string): null {
-    return this.diagnostics.error({ message, context: 'parser' }), null
+    return (this.diagnostics.error({ message, context: 'parser' }), null)
   }
 }

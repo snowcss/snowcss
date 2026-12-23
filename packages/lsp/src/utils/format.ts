@@ -1,4 +1,3 @@
-import type { Config, Token, TokenValue, ValueModifier } from '@snowcss/internal'
 import {
   AlphaModifier,
   ColorValue,
@@ -8,9 +7,12 @@ import {
   RawValue,
   RemValue,
   UnitModifier,
+  type Config,
+  type Token,
+  type TokenValue,
+  type ValueModifier,
 } from '@snowcss/internal'
-import type { MarkupContent } from 'vscode-languageserver'
-import { MarkupKind } from 'vscode-languageserver'
+import { MarkupKind, type MarkupContent } from 'vscode-languageserver'
 
 interface FormattedValue {
   value: string

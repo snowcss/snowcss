@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-import { ProposedFeatures, TextDocuments, createConnection } from 'vscode-languageserver/node'
 import { TextDocument } from 'vscode-languageserver-textdocument'
+import { createConnection, ProposedFeatures, TextDocuments } from 'vscode-languageserver/node'
 
 import { SnowLspServer } from './server'
 

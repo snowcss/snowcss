@@ -1,3 +1,4 @@
+import type * as NodeFs from 'node:fs'
 import { existsSync } from 'node:fs'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -5,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { findNearestConfig } from './discovery'
 
 vi.mock('node:fs', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('node:fs')>()
+  const actual = await importOriginal<typeof NodeFs>()
 
   return {
     ...actual,

@@ -1,5 +1,4 @@
-import type { Config } from '@snowcss/internal'
-import { AlphaModifier, Path } from '@snowcss/internal'
+import { AlphaModifier, Path, type Config } from '@snowcss/internal'
 import type { ColorInformation } from 'vscode-languageserver'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 

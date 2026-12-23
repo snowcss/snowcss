@@ -203,9 +203,9 @@ export default function snowCssPlugin(options: SnowPluginOptions = {}): Plugin {
           const isAtRuleFile = atRuleFileId === null || atRuleFileId === id
 
           if (isAtRuleFile) {
-            const [atRules, diagnostics] = snowContext.collectAtRule(result)
+            const [atRules, atRuleDiagnostics] = snowContext.collectAtRule(result)
 
-            emitDiagnostics(this, diagnostics)
+            emitDiagnostics(this, atRuleDiagnostics)
 
             if (atRules.length > 0) {
               atRuleFileId = id

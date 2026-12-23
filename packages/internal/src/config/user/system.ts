@@ -1,6 +1,5 @@
 import { SnowFunctionName } from '#functions'
-import type { ExtractTerminalPaths } from '#utils'
-import { merge } from '#utils'
+import { merge, type ExtractTerminalPaths } from '#utils'
 
 export interface UserTokens {
   [scope: string | number]: string | number | UserTokens

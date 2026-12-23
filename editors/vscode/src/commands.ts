@@ -1,6 +1,5 @@
 import { findNearestConfig } from '@snowcss/internal/shared'
-import type { ExtensionContext } from 'vscode'
-import { commands, window, workspace } from 'vscode'
+import { commands, window, workspace, type ExtensionContext } from 'vscode'
 
 import { STATE_DISMISS_LSP_PROMPT } from './constants'
 import { getOutputChannel, logInfo } from './logger'

@@ -1,7 +1,6 @@
 import { dirname } from 'node:path'
 
-import type { Config } from '@snowcss/internal'
-import { findNearestConfig, loadConfig } from '@snowcss/internal'
+import { findNearestConfig, loadConfig, type Config } from '@snowcss/internal'
 import type { Connection } from 'vscode-languageserver'
 
 import { normalizeFsPath, uriToPath } from './utils'

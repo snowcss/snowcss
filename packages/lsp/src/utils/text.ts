@@ -1,8 +1,12 @@
-import type { SnowFunction, SnowFunctionName, ValueModifier } from '@snowcss/internal'
-import { ValueFunction, extract } from '@snowcss/internal'
+import {
+  extract,
+  ValueFunction,
+  type SnowFunction,
+  type SnowFunctionName,
+  type ValueModifier,
+} from '@snowcss/internal'
 
-import type { CssRegion } from '#parsing'
-import { insideCssRegion } from '#parsing'
+import { insideCssRegion, type CssRegion } from '#parsing'
 
 interface Range {
   start: number

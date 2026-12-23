@@ -1,5 +1,4 @@
-import type { Flatten, MaybePromise } from '#utils'
-import { merge } from '#utils'
+import { merge, type Flatten, type MaybePromise } from '#utils'
 
 import type { System, UserTokens } from './system'
 

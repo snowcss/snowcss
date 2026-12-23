@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { CssRegion } from './region'
-import { getCssRegions, insideAnyCssRegion } from './region'
+import { getCssRegions, insideAnyCssRegion, type CssRegion } from './region'
 
 describe('getCssRegions', () => {
   describe('pure CSS languages', () => {

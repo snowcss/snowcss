@@ -1,6 +1,10 @@
 import type { ExtensionContext, LogOutputChannel } from 'vscode'
-import type { LanguageClientOptions, ServerOptions } from 'vscode-languageclient/node'
-import { LanguageClient, TransportKind } from 'vscode-languageclient/node'
+import {
+  LanguageClient,
+  TransportKind,
+  type LanguageClientOptions,
+  type ServerOptions,
+} from 'vscode-languageclient/node'
 
 import { logInfo } from './logger'
 

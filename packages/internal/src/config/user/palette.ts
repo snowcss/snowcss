@@ -72,9 +72,11 @@ type Zeros<S extends GridStep> = S extends 1
       : '000'
 
 type GridKeys<Stops extends number, Step extends GridStep> = keyof {
-  [U in IntClosedRange<1, Stops> as `${U}${Zeros<Step>}` extends `${infer N extends number}`
-    ? N
-    : never]: never
+  [
+    U in IntClosedRange<1, Stops> as `${U}${Zeros<Step>}` extends `${infer N extends number}`
+      ? N
+      : never
+  ]: never
 }
 
 type StopsOf<O extends PaletteOptions> = O extends { stops: number } ? O['stops'] : 9

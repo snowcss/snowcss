@@ -1,12 +1,17 @@
-import type { Config } from '@snowcss/internal'
-import { SnowFunctionName } from '@snowcss/internal'
+import { SnowFunctionName, type Config } from '@snowcss/internal'
 import { isQuote, isWhitespace } from '@snowcss/internal/shared'
-import type { CompletionItem, CompletionList, CompletionParams, Range } from 'vscode-languageserver'
-import { Command, CompletionItemKind, InsertTextFormat } from 'vscode-languageserver'
+import {
+  Command,
+  CompletionItemKind,
+  InsertTextFormat,
+  type CompletionItem,
+  type CompletionList,
+  type CompletionParams,
+  type Range,
+} from 'vscode-languageserver'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 
-import type { CssRegion } from '#parsing'
-import { getCssRegions, getCursorContext, insideAnyCssRegion } from '#parsing'
+import { getCssRegions, getCursorContext, insideAnyCssRegion, type CssRegion } from '#parsing'
 import { formatTokenDocumentation, getTokenKind } from '#utils'
 
 // Empty completion result. Marked incomplete so VS Code re-queries on each keystroke, ensuring

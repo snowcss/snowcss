@@ -1,18 +1,19 @@
-import type {
-  ColorPresentationParams,
-  CompletionParams,
-  Connection,
-  DidChangeWatchedFilesParams,
-  DocumentColorParams,
-  HoverParams,
-  InitializeParams,
-  InitializeResult,
-  InlayHintParams,
-  ServerCapabilities,
+import {
+  DidChangeWatchedFilesNotification,
+  TextDocumentSyncKind,
+  type ColorPresentationParams,
+  type CompletionParams,
+  type Connection,
+  type DidChangeWatchedFilesParams,
+  type DocumentColorParams,
+  type HoverParams,
+  type InitializeParams,
+  type InitializeResult,
+  type InlayHintParams,
+  type ServerCapabilities,
 } from 'vscode-languageserver'
-import { DidChangeWatchedFilesNotification, TextDocumentSyncKind } from 'vscode-languageserver'
-import type { TextDocumentChangeEvent, TextDocuments } from 'vscode-languageserver/node'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
+import type { TextDocumentChangeEvent, TextDocuments } from 'vscode-languageserver/node'
 
 import { ConfigCache } from './cache'
 import {
@@ -22,8 +23,7 @@ import {
   handleHover,
   handleInlayHint,
 } from './features'
-import type { Settings } from './settings'
-import { pullSettings, resolveDefaults } from './settings'
+import { pullSettings, resolveDefaults, type Settings } from './settings'
 import { normalizeFsPath, uriToPath } from './utils'
 
 /** Snow CSS LSP server. */
@@ -105,7 +105,7 @@ export class SnowLspServer {
         // Trigger on quotes (start of path), dot (segment separator), slash (modifier),
         // and dashes/underscores (function name and path chars). Client re-filtering
         // handles the rest.
-        triggerCharacters: [...Array.from(`"'./-_`)],
+        triggerCharacters: Array.from(`"'./-_`),
         resolveProvider: false,
       },
       hoverProvider: true,

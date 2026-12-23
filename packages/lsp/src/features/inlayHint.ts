@@ -1,7 +1,5 @@
-import type { Config } from '@snowcss/internal'
-import { Path } from '@snowcss/internal'
-import type { InlayHint, InlayHintParams } from 'vscode-languageserver'
-import { InlayHintKind } from 'vscode-languageserver'
+import { Path, type Config } from '@snowcss/internal'
+import { InlayHintKind, type InlayHint, type InlayHintParams } from 'vscode-languageserver'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 
 import { getCssRegions } from '#parsing'

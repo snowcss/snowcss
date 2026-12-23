@@ -53,6 +53,6 @@ export async function loadConfig(options: LoadConfigOptions): Promise<Config> {
 
     return Config.create(config, configPath)
   } catch (error) {
-    throw new Error(`Failed to load Snow config: ${error}`)
+    throw new Error(`Failed to load Snow config: ${error}`, { cause: error })
   }
 }

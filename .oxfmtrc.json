@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "sortPackageJson": false,
+  "singleAttributePerLine": true,
+  "vueIndentScriptAndStyle": true,
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/build/**",
+    "**/*.local.json",
+    "**/runtime.js",
+    "pnpm-lock.yaml"
+  ],
+  "sortImports": {
+    "groups": [
+      ["type-builtin", "value-builtin"],
+      ["type-external", "value-external"],
+      ["type-subpath", "value-subpath"],
+      ["type-parent", "type-sibling", "type-index", "value-parent", "value-sibling", "value-index"]
+    ]
+  }
+}

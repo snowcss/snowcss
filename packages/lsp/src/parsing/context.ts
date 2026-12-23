@@ -1,5 +1,4 @@
-import type { ModifierKind } from '@snowcss/internal'
-import { SnowFunctionName } from '@snowcss/internal'
+import { SnowFunctionName, type ModifierKind } from '@snowcss/internal'
 import { BackwardScanner, isAlpha, isDigit, isIdentChar, isQuote } from '@snowcss/internal/shared'
 
 /** Cursor context types for Snow CSS function calls. */
