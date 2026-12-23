@@ -1,5 +1,11 @@
 # @snowcss/vite
 
+## 0.5.0
+
+### Minor Changes
+
+- [#33](https://github.com/snowcss/snowcss/pull/33) [`e097f2c`](https://github.com/snowcss/snowcss/commit/e097f2ce62157d8f294b2ddf1904611eefe8ff47) - Drop support for Vite 7 and require Vite 8
+
 ## 0.4.0
 
 ### Minor Changes
