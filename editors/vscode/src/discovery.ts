@@ -4,8 +4,7 @@ import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 
-import type { ExtensionContext } from 'vscode'
-import { window, workspace } from 'vscode'
+import { window, workspace, type ExtensionContext } from 'vscode'
 
 import { STATE_DISMISS_LSP_PROMPT } from './constants'
 import { logError, logInfo, logWarn } from './logger'

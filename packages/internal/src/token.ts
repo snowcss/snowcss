@@ -3,7 +3,6 @@ import { parse, walk } from 'css-tree'
 import { Path } from './path'
 import type { ToCacheKey } from './types'
 import { hash } from './utils'
-import type { TokenValue } from './values'
 import {
   ColorParser,
   CommaParser,
@@ -11,6 +10,7 @@ import {
   RawParser,
   RemParser,
   ValueParserChain,
+  type TokenValue,
 } from './values'
 
 const valueParserChain = new ValueParserChain([

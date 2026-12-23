@@ -1,5 +1,5 @@
 @snowcss;
 
 .container {
-  color: --token("color.primary");
+  color: --token('color.primary');
 }

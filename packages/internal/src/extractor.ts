@@ -1,12 +1,20 @@
-import type { Atrule, CssNode, FunctionNode, Raw } from 'css-tree'
-import { parse as parseCssTree, walk as walkCssTree } from 'css-tree'
+import {
+  parse as parseCssTree,
+  walk as walkCssTree,
+  type Atrule,
+  type CssNode,
+  type FunctionNode,
+  type Raw,
+} from 'css-tree'
 
-import type { SnowAtRule } from './at-rule'
-import { SNOW_ATRULE_NAME, SnowAtRuleParser } from './at-rule'
-import type { WithDiagnostics } from './diagnostics'
-import { Diagnostics } from './diagnostics'
-import type { SnowFunction } from './functions'
-import { SnowFunctionName, TokenFunctionParser, ValueFunctionParser } from './functions'
+import { SNOW_ATRULE_NAME, SnowAtRuleParser, type SnowAtRule } from './at-rule'
+import { Diagnostics, type WithDiagnostics } from './diagnostics'
+import {
+  SnowFunctionName,
+  TokenFunctionParser,
+  ValueFunctionParser,
+  type SnowFunction,
+} from './functions'
 import type { Location } from './types'
 
 /** Valid/used Snow CSS function names. */
@@ -161,5 +169,5 @@ function parseAtRule(node: Atrule, diagnostics: Diagnostics): SnowAtRule | null 
     end: node.loc.end.offset,
   }
 
-  return new SnowAtRuleParser(node, location, diagnostics).parse()
+  return new SnowAtRuleParser(node, location).parse()
 }

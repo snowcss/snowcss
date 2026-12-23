@@ -1,10 +1,17 @@
 import type { CssNode } from 'css-tree'
-import type { Color } from 'culori'
-import { clampRgb, formatCss, formatHex, formatHex8, formatRgb, parse, rgb } from 'culori'
+import {
+  clampRgb,
+  formatCss,
+  formatHex,
+  formatHex8,
+  formatRgb,
+  parse,
+  rgb,
+  type Color,
+} from 'culori'
 
 import type { TokenValue, TokenValueInput, TokenValueParser } from './index'
-import type { Modifiable, ModifyContext, ValueModifier } from './modifier'
-import { AlphaModifier } from './modifier'
+import { AlphaModifier, type Modifiable, type ModifyContext, type ValueModifier } from './modifier'
 
 /** RGBA color with values in the [0, 1] range. */
 export interface RgbaColor {

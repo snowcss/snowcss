@@ -5,10 +5,10 @@
 }
 
 :root {
-  font-family: --token("font.sans");
-  line-height: --token("leading.normal");
-  color: --token("color.gray.100");
-  background: --token("color.gray.900");
+  font-family: --token('font.sans');
+  line-height: --token('leading.normal');
+  color: --token('color.gray.100');
+  background: --token('color.gray.900');
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,7 +24,7 @@ body {
 }
 
 p {
-  margin-bottom: --token("size.2");
+  margin-bottom: --token('size.2');
 }
 
 ul li {

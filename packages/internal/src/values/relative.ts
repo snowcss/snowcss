@@ -1,6 +1,11 @@
 import type { TokenValue, TokenValueInput, TokenValueParser } from './index'
-import type { Modifiable, ModifyContext, ValueModifier } from './modifier'
-import { NegateModifier, UnitModifier } from './modifier'
+import {
+  NegateModifier,
+  UnitModifier,
+  type Modifiable,
+  type ModifyContext,
+  type ValueModifier,
+} from './modifier'
 
 /** Represents a value in rem units. */
 export class RemValue implements Modifiable {

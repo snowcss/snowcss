@@ -1,5 +1,4 @@
-import type { UserConfig } from 'tsdown'
-import { defineConfig } from 'tsdown'
+import { defineConfig, type UserConfig } from 'tsdown'
 
 const config: UserConfig = defineConfig({
   entry: ['src/index.ts', 'src/shared.ts'],

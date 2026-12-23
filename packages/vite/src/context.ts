@@ -1,12 +1,17 @@
-import type {
-  Config,
-  EmitCssOptions,
-  LoadConfigOptions,
-  ResolvedToken,
-  SnowAtRule,
-  WithDiagnostics,
+import {
+  emit,
+  extract,
+  extractAtRule,
+  loadConfig,
+  resolve,
+  resolveAll,
+  type Config,
+  type EmitCssOptions,
+  type LoadConfigOptions,
+  type ResolvedToken,
+  type SnowAtRule,
+  type WithDiagnostics,
 } from '@snowcss/internal'
-import { emit, extract, extractAtRule, loadConfig, resolve, resolveAll } from '@snowcss/internal'
 
 interface CreateContextOptions extends LoadConfigOptions {}
 
@@ -40,7 +45,7 @@ export class Context {
   }
 
   replace(input: string, resolved: Array<ResolvedToken>): string {
-    const values = resolved.sort((a, b) => b.location.end - a.location.end)
+    const values = resolved.toSorted((a, b) => b.location.end - a.location.end)
 
     for (const token of values) {
       const { start, end } = token.location

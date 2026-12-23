@@ -2,7 +2,8 @@
 src/
 *.ts
 tsconfig.json
-biome.json
+.oxfmtrc.json
+.oxlintrc.json
 
 # Dependencies (bundled into dist/).
 node_modules/

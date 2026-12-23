@@ -1,5 +1,4 @@
-import type { UserConfig } from 'tsdown'
-import { defineConfig } from 'tsdown'
+import { defineConfig, type UserConfig } from 'tsdown'
 
 import pkg from './package.json' with { type: 'json' }
 

@@ -40,7 +40,7 @@ export class Config<C extends UserConfig = UserConfig> {
     const index: Map<string, Token> = new Map()
 
     while (stack.length > 0) {
-      // biome-ignore lint/style/noNonNullAssertion: This pop() is safe and will never boom().
+      // oxlint-disable-next-line typescript/no-non-null-assertion -- This pop() is safe and will never boom().
       const { tokens: userTokens, head } = stack.pop()!
 
       for (const [key, value] of Object.entries(userTokens)) {
@@ -160,7 +160,7 @@ function resolveReferences(index: Map<string, Token>, rootFontSize: number): voi
   }
 
   for (const [path, token] of index) {
-    // biome-ignore lint/style/noNonNullAssertion: Every index entry is resolved above.
+    // oxlint-disable-next-line typescript/no-non-null-assertion -- Every index entry is resolved above.
     index.set(path, Token.from(token.path, resolved.get(path)!))
   }
 }

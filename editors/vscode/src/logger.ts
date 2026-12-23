@@ -1,5 +1,4 @@
-import type { LogOutputChannel } from 'vscode'
-import { window } from 'vscode'
+import { window, type LogOutputChannel } from 'vscode'
 
 let channel: LogOutputChannel | null = null
 

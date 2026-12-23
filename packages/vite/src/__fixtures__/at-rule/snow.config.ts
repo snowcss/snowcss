@@ -1,5 +1,4 @@
-import type { UserConfig } from '@snowcss/internal'
-import { defineConfig } from '@snowcss/internal'
+import { defineConfig, type UserConfig } from '@snowcss/internal'
 
 const config: UserConfig = await defineConfig({
   inject: 'at-rule',

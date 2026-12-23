@@ -2,9 +2,22 @@
   "$schema": "./node_modules/lefthook/schema.json",
   "pre-commit": {
     "commands": {
-      "biome check": {
-        "run": "pnpm exec biome check --write {staged_files}",
-        "glob": ["*.ts", "*.tsx", "*.js", "*.jsx", "*.json", "*.jsonc"],
+      "oxc": {
+        "run": "pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files} && pnpm exec oxfmt --write --no-error-on-unmatched-pattern {staged_files}",
+        "glob": [
+          "*.ts",
+          "*.tsx",
+          "*.mts",
+          "*.cts",
+          "*.js",
+          "*.jsx",
+          "*.mjs",
+          "*.cjs",
+          "*.json",
+          "*.jsonc",
+          "*.css",
+          "*.md"
+        ],
         "stage_fixed": true
       }
     }

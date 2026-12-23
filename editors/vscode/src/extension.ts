@@ -1,11 +1,16 @@
 import { isInsidePath, isQuote } from '@snowcss/internal/shared'
-import type { ExtensionContext, TextDocumentChangeEvent } from 'vscode'
-import { ConfigurationTarget, commands, window, workspace } from 'vscode'
+import {
+  commands,
+  ConfigurationTarget,
+  window,
+  workspace,
+  type ExtensionContext,
+  type TextDocumentChangeEvent,
+} from 'vscode'
 
 import { registerCommands } from './commands'
 import { STATE_DISMISS_LSP_PROMPT, STATE_LSP_FOUND_NOTIFIED } from './constants'
-import type { LspSource } from './discovery'
-import { findLspExecutable, promptInstallLsp } from './discovery'
+import { findLspExecutable, promptInstallLsp, type LspSource } from './discovery'
 import { createOutputChannel, logInfo, logWarn } from './logger'
 import { startClient, stopClient } from './lsp'
 

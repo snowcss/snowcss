@@ -32,7 +32,7 @@ pnpm --filter @snowcss/internal test:watch
 
 ## Code Style
 
-Biome handles formatting and linting. It runs automatically on pre-commit via lefthook, but you can run it manually:
+Oxlint handles linting and Oxfmt handles formatting. They run automatically on pre-commit via lefthook, but you can run them manually:
 
 ```bash
 pnpm check:fix

@@ -1,4 +1,3 @@
-import type { Config, Token, TokenValue, ValueModifier } from '@snowcss/internal'
 import {
   AlphaModifier,
   ColorValue,
@@ -9,14 +8,16 @@ import {
   RemValue,
   SnowFunctionName,
   UnitModifier,
+  type Config,
+  type Token,
+  type TokenValue,
+  type ValueModifier,
 } from '@snowcss/internal'
-import type { Diagnostic } from 'vscode-languageserver'
-import { DiagnosticSeverity } from 'vscode-languageserver'
+import { DiagnosticSeverity, type Diagnostic } from 'vscode-languageserver'
 import type { TextDocument } from 'vscode-languageserver-textdocument'
 
 import { getCssRegions } from '#parsing'
-import type { FunctionCall } from '#utils'
-import { findAllFunctions } from '#utils'
+import { findAllFunctions, type FunctionCall } from '#utils'
 
 const SOURCE = 'snowcss'
 
@@ -43,7 +44,7 @@ function getModifierName(modifier: ValueModifier): string {
 function formatIncompatibleModifier(fn: FunctionCall, token: Token): string {
   const [value] = token.values
   const valueType = getValueTypeName(value)
-  // biome-ignore lint/style/noNonNullAssertion: We know the modifier is not null.
+  // oxlint-disable-next-line typescript/no-non-null-assertion -- We know the modifier is not null.
   const modifierName = getModifierName(fn.modifier!)
 
   return `${modifierName} is not compatible with ${valueType} token '${fn.path}'.`
